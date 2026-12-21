@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" role="img" aria-labelledby="title desc">
+  <title id="title">桂花糖炒栗子原创插画</title>
+  <desc id="desc">暖金色背景前，一只牛皮纸袋装满刚出锅的糖炒栗子，旁边摆着一小碗金桂花，还有散落的板栗和秋叶。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9e7c2"/>
+      <stop offset=".52" stop-color="#f3d8aa"/>
+      <stop offset="1" stop-color="#ecc793"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".48" cy=".42" r=".62">
+      <stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#ffefc2" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe9b3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nut" cx=".34" cy=".26" r=".82">
+      <stop offset="0" stop-color="#d98a47"/>
+      <stop offset=".32" stop-color="#b35b29"/>
+      <stop offset=".72" stop-color="#813917"/>
+      <stop offset="1" stop-color="#5c250f"/>
+    </radialGradient>
+    <radialGradient id="nutLight" cx=".36" cy=".25" r=".84">
+      <stop offset="0" stop-color="#e7a257"/>
+      <stop offset=".36" stop-color="#c36b30"/>
+      <stop offset=".75" stop-color="#8f441e"/>
+      <stop offset="1" stop-color="#653015"/>
+    </radialGradient>
+    <linearGradient id="bagFront" x1="0" y1="0" x2="1" y2=".18">
+      <stop offset="0" stop-color="#f3d8a2"/>
+      <stop offset=".32" stop-color="#faeaC5"/>
+      <stop offset=".68" stop-color="#f2d8a5"/>
+      <stop offset="1" stop-color="#d9b176"/>
+    </linearGradient>
+    <linearGradient id="bagCuff" x1="0" y1="0" x2=".1" y2="1">
+      <stop offset="0" stop-color="#fff3d3"/>
+      <stop offset=".55" stop-color="#f9e3b5"/>
+      <stop offset="1" stop-color="#edce94"/>
+    </linearGradient>
+    <linearGradient id="bagInside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a57041"/>
+      <stop offset="1" stop-color="#633419"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#955330"/>
+      <stop offset="1" stop-color="#63321c"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="1" y2=".4">
+      <stop offset="0" stop-color="#93a57b"/>
+      <stop offset=".5" stop-color="#6d885f"/>
+      <stop offset="1" stop-color="#4e6b4a"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6a165"/>
+      <stop offset="1" stop-color="#b27844"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8e9f68"/>
+      <stop offset="1" stop-color="#536f49"/>
+    </linearGradient>
+    <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fffdf0" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#fffdf0" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="7" r="1" fill="#9c6b3d" opacity=".2"/>
+      <circle cx="17" cy="18" r=".8" fill="#9c6b3d" opacity=".16"/>
+      <circle cx="22" cy="4" r=".55" fill="#fff8e5" opacity=".5"/>
+    </pattern>
+    <clipPath id="bagClip">
+      <path d="M337 252 C385 268 527 270 574 247 L590 462 Q591 481 568 484 C470 499 397 496 322 478 Q307 474 313 452 Z"/>
+    </clipPath>
+
+    <!-- 一颗栗子：顶部圆润带尖、底部浅色果脐 -->
+    <g id="chestnut">
+      <path d="M-48 20 C-52 0 -29 -27 -8 -43 C-2 -47 3 -45 10 -38 C30 -18 53 -1 48 23 C45 42 20 48 -5 48 C-30 49 -46 41 -48 20 Z" fill="url(#nut)" stroke="#612c13" stroke-width="2.2"/>
+      <path d="M-42 23 C-42 6 -22 -18 -4 -34 C6 -34 29 -12 40 8 C28 1 15 1 2 6 C-13 12 -26 23 -42 23 Z" fill="#f4b567" opacity=".24"/>
+      <path d="M-27 9 C-26 -3 -15 -15 -4 -24" fill="none" stroke="#ffdca0" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+      <path d="M-15 -25 C-12 -29 -9 -31 -5 -33" fill="none" stroke="#ffeac1" stroke-width="3.5" stroke-linecap="round" opacity=".68"/>
+      <path d="M-36 31 C-24 38 -5 40 12 38 C26 36 37 31 44 24 C40 39 20 46 -5 47 C-24 47 -37 41 -36 31 Z" fill="#d39a5e" opacity=".9"/>
+      <path d="M-27 34 C-15 38 0 40 13 37 M-13 42 C-3 44 8 42 16 40" fill="none" stroke="#f3cd97" stroke-width="2" stroke-linecap="round" opacity=".68"/>
+      <path d="M13 15 C21 18 26 25 27 31 M-19 23 C-11 27 -5 31 -1 38" fill="none" stroke="#4e210e" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+    </g>
+
+    <!-- 金桂花：四片圆瓣和橘色花心 -->
+    <g id="osm">
+      <ellipse cx="0" cy="-5.2" rx="4.3" ry="5.6" fill="#ffd262"/>
+      <ellipse cx="5.2" cy="0" rx="5.6" ry="4.3" fill="#ffc44a"/>
+      <ellipse cx="0" cy="5.2" rx="4.3" ry="5.6" fill="#ffda72"/>
+      <ellipse cx="-5.2" cy="0" rx="5.6" ry="4.3" fill="#f8b83e"/>
+      <circle cx="0" cy="0" r="2.5" fill="#df8429"/>
+      <circle cx="-.8" cy="-.8" r=".85" fill="#ffe9a3" opacity=".9"/>
+    </g>
+
+    <!-- 叶片 -->
+    <g id="leafShape">
+      <path d="M0 0 C17 -23 52 -26 76 -6 C50 17 21 21 0 0 Z" fill="url(#leaf)"/>
+      <path d="M3 -1 C25 0 47 -4 68 -6 M19 -1 C28 -7 37 -12 46 -15 M33 0 C45 3 54 4 60 3" fill="none" stroke="#d5d7a2" stroke-width="1.8" stroke-linecap="round" opacity=".58"/>
+    </g>
+    <g id="sprigLeaf">
+      <path d="M0 0 C14 -19 40 -23 66 -7 C43 12 18 18 0 0 Z" fill="#7d9562" stroke="#587550" stroke-width="1.5"/>
+      <path d="M3 0 C24 -1 41 -4 59 -7" fill="none" stroke="#d3dba9" stroke-width="1.8" stroke-linecap="round" opacity=".72"/>
+    </g>
+  </defs>
+
+  <!-- 背景与光晕 -->
+  <rect width="900" height="570" fill="url(#bg)"/>
+  <rect width="900" height="570" fill="url(#grain)"/>
+  <circle cx="451" cy="286" r="310" fill="url(#halo)"/>
+  <circle cx="451" cy="278" r="235" fill="none" stroke="#fff5da" stroke-width="1.6" opacity=".55"/>
+  <circle cx="451" cy="278" r="258" fill="none" stroke="#d4a667" stroke-width="1.2" stroke-dasharray="3 10" stroke-linecap="round" opacity=".5"/>
+
+  <!-- 角落的秋叶枝 -->
+  <g opacity=".86">
+    <path d="M-18 64 C45 96 93 132 142 189 C169 220 203 232 244 229" fill="none" stroke="#778b58" stroke-width="4" stroke-linecap="round"/>
+    <use href="#leafShape" transform="translate(17 81) rotate(-9) scale(1.18)"/>
+    <use href="#leafShape" transform="translate(73 118) rotate(11) scale(.96)" opacity=".88"/>
+    <use href="#leafShape" transform="translate(104 143) rotate(46) scale(.82)" opacity=".9"/>
+    <use href="#leafShape" transform="translate(132 182) rotate(8) scale(.76)" opacity=".86"/>
+    <use href="#leafShape" transform="translate(173 210) rotate(-24) scale(.62)" opacity=".78"/>
+    <use href="#osm" transform="translate(222 217) scale(1.15) rotate(16)"/>
+    <use href="#osm" transform="translate(240 232) scale(.92) rotate(-12)"/>
+    <use href="#osm" transform="translate(227 240) scale(.68) rotate(30)"/>
+  </g>
+  <g opacity=".82">
+    <path d="M846 -10 C828 46 795 82 754 112 C720 137 695 163 668 196" fill="none" stroke="#7d9160" stroke-width="3.5" stroke-linecap="round"/>
+    <use href="#leafShape" transform="translate(806 58) rotate(219) scale(.82)"/>
+    <use href="#leafShape" transform="translate(773 91) rotate(181) scale(.95)"/>
+    <use href="#leafShape" transform="translate(735 122) rotate(141) scale(.78)"/>
+    <use href="#leafShape" transform="translate(692 163) rotate(117) scale(.68)"/>
+    <use href="#osm" transform="translate(751 91) scale(.95) rotate(12)"/>
+    <use href="#osm" transform="translate(768 104) scale(.68) rotate(40)"/>
+    <use href="#osm" transform="translate(721 135) scale(.86) rotate(-18)"/>
+    <use href="#osm" transform="translate(698 164) scale(.76) rotate(25)"/>
+    <use href="#osm" transform="translate(678 185) scale(.64) rotate(8)"/>
+  </g>
+
+  <!-- 空气中飘落的小花与香气线 -->
+  <g opacity=".9">
+    <use href="#osm" transform="translate(284 115) rotate(22) scale(.76)"/>
+    <use href="#osm" transform="translate(622 69) rotate(-15) scale(.78)"/>
+    <use href="#osm" transform="translate(652 118) rotate(33) scale(.52)"/>
+    <use href="#osm" transform="translate(96 245) rotate(-24) scale(.66)"/>
+    <use href="#osm" transform="translate(832 343) rotate(13) scale(.7)"/>
+    <use href="#osm" transform="translate(602 324) rotate(28) scale(.52)"/>
+    <path d="M84 174 C95 162 107 167 113 175" fill="none" stroke="#e3ab55" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M812 278 C822 268 837 269 846 279" fill="none" stroke="#e3ab55" stroke-width="2.3" stroke-linecap="round"/>
+    <circle cx="273" cy="157" r="3.4" fill="#f2b444"/>
+    <circle cx="636" cy="156" r="2.8" fill="#e9a23c"/>
+    <circle cx="83" cy="308" r="3.2" fill="#edb052"/>
+    <circle cx="851" cy="397" r="3.6" fill="#f0b550"/>
+    <circle cx="602" cy="356" r="2" fill="#e4a040"/>
+  </g>
+
+  <!-- 蒸汽 -->
+  <g fill="none" stroke="url(#steam)" stroke-width="7" stroke-linecap="round">
+    <path d="M383 159 C358 133 397 113 382 84 C372 66 375 51 385 37"/>
+    <path d="M456 150 C430 119 480 95 462 62 C453 47 457 34 469 20" stroke-width="8"/>
+    <path d="M522 159 C499 135 534 114 521 89 C513 73 521 57 534 46" stroke-width="6"/>
+  </g>
+
+  <!-- 桌面投影 -->
+  <ellipse cx="449" cy="510" rx="275" ry="32" fill="#7c4b20" opacity=".2"/>
+  <ellipse cx="220" cy="504" rx="170" ry="34" fill="#7c4b20" opacity=".19"/>
+  <ellipse cx="715" cy="512" rx="132" ry="25" fill="#7c4b20" opacity=".2"/>
+
+  <!-- 左侧木托与散落栗子 -->
+  <g>
+    <ellipse cx="205" cy="477" rx="170" ry="39" fill="#9a6237"/>
+    <ellipse cx="205" cy="468" rx="170" ry="37" fill="url(#wood)"/>
+    <ellipse cx="205" cy="466" rx="148" ry="29" fill="none" stroke="#edbd7e" stroke-width="2" opacity=".55"/>
+    <path d="M67 466 C106 453 151 494 207 488 M255 452 C284 456 320 467 341 479 M89 486 C128 489 149 477 181 482" fill="none" stroke="#9a6538" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+
+    <use href="#chestnut" transform="translate(145 448) rotate(-24) scale(.74)"/>
+    <use href="#chestnut" transform="translate(244 466) rotate(17) scale(.68)"/>
+    <use href="#chestnut" transform="translate(193 473) rotate(-5) scale(.84)"/>
+    <use href="#osm" transform="translate(117 488) rotate(-18) scale(.8)"/>
+    <use href="#osm" transform="translate(288 489) rotate(32) scale(.66)"/>
+    <use href="#osm" transform="translate(166 508) rotate(14) scale(.58)"/>
+
+    <!-- 一颗剥开的栗子，露出金黄栗肉 -->
+    <g transform="translate(277 480) rotate(22)">
+      <path d="M-30 6 C-33 -12 -8 -27 15 -24 C34 -21 39 -3 29 12 C18 25 -20 26 -30 6 Z" fill="#5f2c14" stroke="#4f220e" stroke-width="2"/>
+      <path d="M-23 2 C-24 -12 -4 -21 12 -18 C25 -14 30 0 21 10 C6 18 -14 17 -23 2 Z" fill="#f4bf5d"/>
+      <path d="M-14 -7 C-6 -13 7 -13 14 -8 M-15 1 C-4 -4 9 -3 18 1" fill="none" stroke="#ffe39a" stroke-width="3" stroke-linecap="round" opacity=".84"/>
+      <ellipse cx="-12" cy="9" rx="5" ry="2.2" fill="#d78e30" opacity=".55" transform="rotate(10 -12 9)"/>
+    </g>
+  </g>
+
+  <!-- 纸袋后沿与袋内阴影 -->
+  <path d="M347 235 C362 203 401 187 448 193 C504 179 561 196 591 227 L612 285 L339 279 Z" fill="#c79a62" stroke="#a87644" stroke-width="2.5"/>
+  <path d="M359 239 C380 207 503 190 578 230 L589 283 L352 282 Z" fill="url(#bagInside)"/>
+
+  <!-- 袋口探出的栗子 -->
+  <use href="#chestnut" transform="translate(407 213) rotate(-19) scale(.68)"/>
+  <use href="#chestnut" transform="translate(500 207) rotate(17) scale(.72)"/>
+  <use href="#chestnut" transform="translate(560 230) rotate(30) scale(.55)"/>
+  <use href="#chestnut" transform="translate(453 194) rotate(-3) scale(.79)"/>
+  <use href="#osm" transform="translate(389 249) rotate(-12) scale(.72)"/>
+  <use href="#osm" transform="translate(552 253) rotate(15) scale(.6)"/>
+
+  <!-- 牛皮纸袋主体 -->
+  <path d="M337 252 C385 268 527 270 574 247 L590 462 Q591 481 568 484 C470 499 397 496 322 478 Q307 474 313 452 Z" fill="url(#bagFront)" stroke="#bd9059" stroke-width="2.6"/>
+  <g clip-path="url(#bagClip)">
+    <!-- 纸张纹理与侧面折痕 -->
+    <rect x="305" y="245" width="300" height="260" fill="url(#grain)" opacity=".85"/>
+    <path d="M553 264 L577 253 L590 462 Q591 481 570 484 L550 485 Z" fill="#c19159" opacity=".38"/>
+    <path d="M550 268 C554 333 553 414 548 484" fill="none" stroke="#fff2cf" stroke-width="3" opacity=".52"/>
+    <path d="M337 267 C331 323 334 396 322 470" fill="none" stroke="#fff3d2" stroke-width="4" opacity=".4"/>
+    <path d="M349 318 C354 375 352 428 363 478" fill="none" stroke="#cb9c61" stroke-width="2" opacity=".32"/>
+    <path d="M566 321 C567 374 566 413 559 471" fill="none" stroke="#a57847" stroke-width="2" opacity=".35"/>
+    <!-- 袋底压皱 -->
+    <path d="M327 464 C373 472 407 487 447 485 C498 483 530 472 581 465" fill="none" stroke="#b1844f" stroke-width="2" opacity=".34"/>
+    <path d="M334 469 C353 458 378 470 394 480 M507 483 C529 471 551 465 573 462" fill="none" stroke="#fff1ce" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+  </g>
+
+  <!-- 袋口翻折边 -->
+  <path d="M333 266 C383 280 525 281 575 261 L575 309 C524 331 389 331 333 311 Z" fill="#87562b" opacity=".13"/>
+  <path d="M336 240 C363 256 405 260 452 261 C505 262 545 256 572 237 L578 286 C524 312 385 309 330 286 Z" fill="url(#bagCuff)" stroke="#c39a61" stroke-width="2.3"/>
+  <path d="M342 259 C385 279 523 280 568 260" fill="none" stroke="#fff5d9" stroke-width="3" stroke-linecap="round" opacity=".83"/>
+  <path d="M338 280 C389 302 522 305 571 280" fill="none" stroke="#c48d53" stroke-width="1.8" stroke-dasharray="6 7" stroke-linecap="round" opacity=".72"/>
+  <path d="M571 247 L574 276" fill="none" stroke="#b88753" stroke-width="1.6" opacity=".5"/>
+
+  <!-- 纸袋圆形印章标签 -->
+  <g transform="translate(455 393)">
+    <circle r="86" fill="#7f4827" opacity=".2"/>
+    <circle r="80" fill="url(#label)" stroke="#f8deaa" stroke-width="2.6"/>
+    <circle r="71" fill="none" stroke="#f6d99f" stroke-width="1.3" stroke-dasharray="2 5" opacity=".85"/>
+    <path d="M-45 -36 C-45 -57 45 -57 45 -36" fill="none" stroke="#f8dfa9" stroke-width="1.6" opacity=".8"/>
+    <text x="0" y="-31" text-anchor="middle" fill="#fbe6bb" font-size="14" letter-spacing="5" font-family="Microsoft YaHei, sans-serif" font-weight="bold">山野手作</text>
+    <text x="0" y="-3" text-anchor="middle" fill="#fff4d6" font-size="38" letter-spacing="2" font-family="KaiTi, STKaiti, Microsoft YaHei, serif" font-weight="bold">糖炒栗子</text>
+    <path d="M-44 12 C-20 18 21 18 44 12" fill="none" stroke="#f5d497" stroke-width="1.5" opacity=".75"/>
+    <text x="0" y="34" text-anchor="middle" fill="#f8dca4" font-size="15" letter-spacing="3.2" font-family="Microsoft YaHei, sans-serif">桂花 · 软糯</text>
+    <circle cx="-51" cy="-8" r="3" fill="#f9cf76"/>
+    <circle cx="51" cy="-8" r="3" fill="#f9cf76"/>
+    <text x="0" y="55" text-anchor="middle" fill="#e9bd80" font-size="9" letter-spacing="3.2" font-family="Georgia, serif">AUTUMN ROAST</text>
+  </g>
+
+  <!-- 袋前小花与叶片点缀 -->
+  <use href="#osm" transform="translate(333 341) rotate(-20) scale(.86)"/>
+  <use href="#osm" transform="translate(570 365) rotate(15) scale(.7)"/>
+  <use href="#leafShape" transform="translate(308 421) rotate(235) scale(.62)"/>
+  <path d="M327 343 C316 351 310 358 306 366" fill="none" stroke="#7d9260" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 右侧：青瓷小碗盛金桂花 -->
+  <g>
+    <ellipse cx="712" cy="498" rx="71" ry="15" fill="#8c5a2b" opacity=".23"/>
+    <path d="M700 485 L699 503 C708 513 740 513 750 505 L751 482 Z" fill="#4f6a4a"/>
+    <path d="M614 438 C620 477 648 506 711 508 C774 506 804 477 810 438 Z" fill="url(#bowl)" stroke="#4e6847" stroke-width="2.4"/>
+    <path d="M635 467 C650 491 680 500 709 500 C738 500 767 491 786 470" fill="none" stroke="#b7c89d" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+    <path d="M649 457 C654 466 660 473 666 477" fill="none" stroke="#d5ddbc" stroke-width="4" opacity=".38" stroke-linecap="round"/>
+    <ellipse cx="711" cy="438" rx="98" ry="34" fill="#5a7452"/>
+    <ellipse cx="711" cy="435" rx="93" ry="29" fill="#f4e3b9" stroke="#fff5d9" stroke-width="2.8"/>
+    <ellipse cx="711" cy="435" rx="82" ry="23" fill="#d9b879"/>
+    <!-- 碗里的桂花堆 -->
+    <use href="#osm" transform="translate(667 429) rotate(7) scale(1.75)"/>
+    <use href="#osm" transform="translate(693 420) rotate(25) scale(1.95)"/>
+    <use href="#osm" transform="translate(722 419) rotate(-10) scale(2.05)"/>
+    <use href="#osm" transform="translate(751 425) rotate(31) scale(1.82)"/>
+    <use href="#osm" transform="translate(678 441) rotate(18) scale(1.92)"/>
+    <use href="#osm" transform="translate(709 434) rotate(-5) scale(2.15)"/>
+    <use href="#osm" transform="translate(741 438) rotate(15) scale(1.94)"/>
+    <use href="#osm" transform="translate(768 438) rotate(-18) scale(1.55)"/>
+    <use href="#osm" transform="translate(651 439) rotate(-8) scale(1.45)"/>
+    <use href="#osm" transform="translate(692 450) rotate(36) scale(1.45)"/>
+    <use href="#osm" transform="translate(731 452) rotate(-20) scale(1.3)"/>
+    <!-- 碗前沿高光 -->
+    <path d="M620 438 C647 474 775 474 802 438" fill="none" stroke="#fff4d9" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <path d="M635 451 C648 460 662 466 678 470" fill="none" stroke="#fff8e6" stroke-width="2.4" stroke-linecap="round" opacity=".66"/>
+    <!-- 碗外装饰线与小图案 -->
+    <path d="M652 480 C678 492 742 492 770 480" fill="none" stroke="#e4d5a5" stroke-width="1.4" opacity=".58"/>
+    <use href="#osm" transform="translate(711 482) rotate(8) scale(.8)" opacity=".84"/>
+  </g>
+
+  <!-- 碗边的叶片与散落小花 -->
+  <use href="#sprigLeaf" transform="translate(784 482) rotate(-27) scale(.86)"/>
+  <use href="#sprigLeaf" transform="translate(622 490) rotate(160) scale(.66)"/>
+  <use href="#osm" transform="translate(824 450) rotate(20) scale(1.12)"/>
+  <use href="#osm" transform="translate(843 467) rotate(-25) scale(.8)"/>
+  <use href="#osm" transform="translate(805 481) rotate(11) scale(.72)"/>
+  <use href="#osm" transform="translate(606 490) rotate(28) scale(.68)"/>
+  <use href="#osm" transform="translate(643 518) rotate(-16) scale(.8)"/>
+  <use href="#osm" transform="translate(589 476) rotate(40) scale(.56)"/>
+  <use href="#osm" transform="translate(113 420) rotate(25) scale(.72)"/>
+  <use href="#osm" transform="translate(134 439) rotate(-20) scale(.56)"/>
+
+  <!-- 柔和暗角，让中央更聚焦 -->
+  <rect width="900" height="570" fill="none" stroke="#a9723e" stroke-opacity=".22" stroke-width="22"/>
+</svg>

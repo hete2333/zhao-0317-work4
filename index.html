@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>松鼠打盹｜山野零食铺 · 在线商城</title>
+<meta name="description" content="松鼠打盹山野零食铺：海盐焦糖爆米花、冻干草莓脆、桂花糖炒栗子。实时优惠、模拟结算的第四次上机作业。">
+<meta name="theme-color" content="#f6efe1">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<!-- 教师提供的 style.css 原样引入、不作修改；主题补充样式内嵌在下方，方便单文件提交 -->
+<link rel="stylesheet" href="style.css">
+<style>
+/* ================================================================
+   松鼠打盹 · 山野零食铺｜主题补充样式
+   教师提供的 style.css 原样在前；本文件只负责品牌氛围与响应式微调。
+   圆形时钟、指针、刻度、数字时间等基础外观完全沿用 style.css。
+   ================================================================ */
+
+:root {
+  --cream: #f6efe1;
+  --paper: #fffdf8;
+  --ink: #3b2a20;
+  --ink-soft: #786657;
+  --chestnut: #8d4c2d;
+  --chestnut-deep: #713921;
+  --terracotta: #bd5c39;
+  --terracotta-deep: #9f4728;
+  --honey: #e9ad4d;
+  --moss: #6c8a5e;
+  --line: #eadfcd;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(circle at 8% 4%, rgba(233, 173, 77, .17), transparent 26rem),
+    radial-gradient(circle at 94% 14%, rgba(160, 181, 133, .20), transparent 30rem),
+    radial-gradient(circle at 4% 58%, rgba(192, 112, 77, .08), transparent 25rem),
+    linear-gradient(180deg, #f8f1e4 0%, var(--cream) 55%, #f3ead9 100%);
+  min-height: 100vh;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+}
+
+::selection { background: #f2c98c; color: #4a2a19; }
+
+a, input { -webkit-tap-highlight-color: transparent; }
+
+.page { max-width: 1160px; padding: 0 26px 38px; }
+
+/* ---------- 顶栏 ---------- */
+.topbar { height: 84px; gap: 18px; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--chestnut-deep);
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.brand::before {
+  content: "🐿️";
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 30px;
+  letter-spacing: 0;
+  background: #f9e5bd;
+  border: 2px solid #fffaf0;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(133, 81, 41, .16);
+  transform: rotate(-4deg);
+}
+.brand-copy { display: block; }
+.brand small {
+  margin-top: 4px;
+  color: #ab7b58;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 8.5px;
+  letter-spacing: 2.4px;
+  font-weight: 700;
+}
+
+.top-note {
+  margin-left: auto;
+  padding: 8px 14px;
+  color: #7d664f;
+  font-size: 12px;
+  background: rgba(255, 250, 240, .72);
+  border: 1px solid rgba(208, 185, 150, .55);
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.top-note::before {
+  content: "●";
+  margin-right: 5px;
+  color: #c48242;
+  font-size: 9px;
+  vertical-align: 1px;
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 10px 16px;
+  color: #fffaf2;
+  background: var(--chestnut);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 5px 12px rgba(112, 55, 31, .2);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cart-link:hover {
+  background: var(--chestnut-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(112, 55, 31, .25);
+}
+.cart-link b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 5px;
+  color: var(--chestnut-deep);
+  background: #fbe1a8;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.cart-link b.is-bumped { animation: badge-pop .34s ease-out; }
+
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  42% { transform: scale(1.38) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 主视觉 ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 246px;
+  padding: 34px 40px;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 247, 213, .82), transparent 15rem),
+    radial-gradient(circle at 12% 110%, rgba(249, 195, 130, .45), transparent 22rem),
+    linear-gradient(112deg, #f8dfb9 0%, #f9e8c8 45%, #f4e8c2 100%);
+  box-shadow: 0 14px 34px rgba(139, 92, 45, .11), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .38;
+  background-image: radial-gradient(rgba(160, 103, 50, .34) 1px, transparent 1.2px);
+  background-size: 17px 17px;
+  -webkit-mask-image: linear-gradient(100deg, transparent 8%, #000 65%);
+  mask-image: linear-gradient(100deg, transparent 8%, #000 65%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 186px;
+  top: 36px;
+  width: 22px;
+  height: 22px;
+  border: 5px solid rgba(172, 114, 62, .32);
+  border-radius: 50%;
+  box-shadow: 45px 166px 0 -7px #bd5c39, -25px 130px 0 -8px #8aa176;
+  opacity: .75;
+  pointer-events: none;
+}
+.hero-copy { min-width: 0; max-width: 585px; }
+.hero .eyebrow {
+  margin-bottom: 9px;
+  color: #9a6237;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5px;
+  letter-spacing: 2.7px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  color: #56301d;
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+  font-size: clamp(30px, 3.1vw, 40px);
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .65);
+}
+.hero-text {
+  max-width: 520px;
+  margin: 0;
+  color: #795b43;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 13px 0 0;
+}
+.hero-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  color: #7d593a;
+  background: rgba(255, 251, 240, .62);
+  border: 1px solid rgba(205, 165, 106, .38);
+  border-radius: 20px;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.hero-link {
+  margin-top: 18px;
+  padding: 11px 22px;
+  color: #fffaf0;
+  background: var(--terracotta);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  box-shadow: 0 6px 14px rgba(160, 76, 40, .25);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.hero-link:hover {
+  background: var(--terracotta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px rgba(142, 66, 36, .28);
+}
+.hero-icon {
+  position: relative;
+  flex: 0 0 142px;
+  width: 142px;
+  height: 142px;
+  margin-right: 12px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 86px;
+  line-height: 1;
+  background: radial-gradient(circle at 32% 26%, #fff4c9, #f3c36e);
+  border: 3px solid rgba(255, 252, 240, .9);
+  border-radius: 50%;
+  box-shadow: 0 14px 26px rgba(147, 89, 38, .22), inset 0 -6px 12px rgba(192, 115, 43, .18);
+  animation: squirrel-doze 6s ease-in-out infinite;
+}
+.hero-icon::before {
+  content: "";
+  position: absolute;
+  inset: -13px;
+  z-index: -1;
+  border: 1.5px dashed rgba(157, 101, 50, .42);
+  border-radius: 50%;
+}
+.hero-icon::after {
+  content: "山野手作";
+  position: absolute;
+  left: -22px;
+  bottom: 4px;
+  padding: 5px 11px;
+  color: #fffaf0;
+  background: #a35a38;
+  border: 2px solid #fff4dd;
+  border-radius: 12px 12px 12px 3px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+}
+@keyframes squirrel-doze {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+/* ---------- 时钟与购物车面板 ---------- */
+.clock-order-grid { gap: 22px; margin-top: 22px; }
+.panel {
+  background: rgba(255, 253, 247, .94);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  box-shadow: 0 9px 26px rgba(105, 72, 38, .075);
+}
+.clock-panel, .order-panel { padding: 24px; }
+.panel > .eyebrow, .panel .eyebrow {
+  margin-bottom: 7px;
+  color: #b07a4f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.5px;
+  letter-spacing: 2.6px;
+}
+.panel h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: .5px;
+}
+
+/* 购物车明细 */
+.cart-items { padding: 6px 0 7px; color: var(--ink-soft); }
+.cart-empty {
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #9c8974;
+  text-align: center;
+  background: repeating-linear-gradient(-45deg, rgba(248, 239, 221, .58) 0 8px, rgba(255, 251, 243, .58) 8px 16px);
+  border: 1px dashed #e6d5b9;
+  border-radius: 13px;
+}
+.cart-empty span { font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; font-size: 34px; line-height: 1.2; }
+.cart-empty p { margin: 0; font-size: 12px; line-height: 1.6; }
+.cart-row {
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e7dac6;
+  color: #5d4635;
+  animation: row-in .22s ease-out;
+}
+.cart-row p {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #5b4332;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.cart-item-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 17px;
+  background: #fbefd9;
+  border-radius: 8px;
+}
+.cart-row b { min-width: 58px; color: #814c2f; font-size: 12.5px; text-align: right; white-space: nowrap; }
+.cart-row input {
+  padding: 5px 9px;
+  color: #a74c32;
+  background: #fcebe2;
+  border: 1px solid #f6d9cc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+.cart-row input:hover { color: #8e3923; background: #f8d8c8; }
+
+@keyframes row-in {
+  from { opacity: .45; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.summary {
+  padding: 11px 15px;
+  background: linear-gradient(135deg, #fcf6e9, #f9f1e1);
+  border: 1px solid #efe3cf;
+  border-radius: 14px;
+}
+.summary div { padding: 4px 0; }
+.summary p { color: #89735e; font-size: 12px; }
+.summary b { color: #634a37; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.summary .pay-total { border-top: 1px dashed #dfcdaF; margin-top: 6px; padding-top: 11px; }
+.summary .pay-total p { color: #4d3626; font-size: 14px; font-weight: 700; }
+.summary .pay-total b { color: var(--terracotta); font-size: 23px; font-weight: 800; letter-spacing: .3px; }
+
+.checkout-btn {
+  margin-top: 13px;
+  padding: 13px 12px;
+  background: linear-gradient(135deg, #9d5836, #8a462a);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  box-shadow: 0 6px 14px rgba(126, 65, 35, .2);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.checkout-btn:hover { background: linear-gradient(135deg, #8e4b2d, #763a21); transform: translateY(-1px); box-shadow: 0 8px 17px rgba(126, 65, 35, .25); }
+.checkout-btn:active, .goods-card input:active { transform: translateY(1px); }
+.message {
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 8px 10px;
+  color: #8e765f;
+  background: #faf4e7;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.message.is-error { color: #a14b39; background: #fceee7; border-color: #f4d6c8; }
+.message.is-success { color: #4f6846; background: #eef5e5; border-color: #d6e5c7; }
+
+/* ---------- 商品区 ---------- */
+.goods-heading { margin: 35px 2px 16px; }
+.goods-heading h2 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+.goods-heading p { color: #9b7e63; font-size: 12.5px; letter-spacing: .6px; }
+
+.goods-grid { gap: 20px; }
+.goods-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 15px;
+  background: rgba(255, 253, 247, .96);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 7px 21px rgba(105, 72, 38, .07);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.goods-card:hover {
+  transform: translateY(-5px);
+  border-color: #dfc7a2;
+  box-shadow: 0 15px 30px rgba(105, 72, 38, .13);
+}
+.goods-picture {
+  height: 204px;
+  border-radius: 14px;
+  isolation: isolate;
+  font-size: 94px;
+}
+.goods-picture::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .68) 1.3px, transparent 1.5px);
+  background-size: 15px 15px;
+  opacity: .56;
+}
+.goods-picture::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 53%;
+  width: 166px;
+  height: 166px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 15px rgba(255, 255, 255, .15), 0 0 0 31px rgba(255, 255, 255, .09);
+  pointer-events: none;
+}
+.picture-popcorn { background: radial-gradient(circle at 50% 48%, #fff4c6 0%, #fbe2a2 54%, #f4cf82 100%); }
+.picture-strawberry { background: radial-gradient(circle at 50% 48%, #fff0e8 0%, #fbd4cb 55%, #f6bfb9 100%); }
+.picture-chestnut { background: #f4ddba; }
+.emoji-product {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+  font-size: 105px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 7px rgba(105, 62, 21, .23));
+  transition: transform .3s ease;
+}
+.picture-popcorn .emoji-product { transform: rotate(-5deg); }
+.picture-strawberry .emoji-product { transform: rotate(4deg) translateY(-2px); }
+.goods-card:hover .emoji-product { transform: rotate(-3deg) scale(1.07); }
+.picture-chestnut img {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.goods-card:hover .picture-chestnut img { transform: scale(1.045); }
+.goods-picture i {
+  z-index: 2;
+  left: 10px;
+  top: 10px;
+  padding: 5px 10px;
+  color: #7d4c2c;
+  background: rgba(255, 252, 242, .88);
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 16px;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  box-shadow: 0 2px 8px rgba(101, 60, 24, .1);
+  backdrop-filter: blur(4px);
+}
+.goods-card h3 {
+  margin: 15px 3px 7px;
+  color: #402b1c;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: .3px;
+}
+.goods-desc {
+  margin: 0 3px 10px;
+  min-height: 42px;
+  color: #816d59;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.goods-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 3px 4px;
+}
+.goods-meta span {
+  padding: 2px 8px;
+  color: #967854;
+  background: #f8f1e5;
+  border-radius: 6px;
+  font-size: 10.5px;
+  line-height: 1.7;
+}
+.goods-price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 10px 3px 11px;
+  color: #c35c39;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.goods-price .currency { font-size: 15px; font-weight: 700; }
+.goods-price #goodsPrice0, .goods-price #goodsPrice1, .goods-price #goodsPrice2 { font-size: 25px; font-weight: 800; letter-spacing: .2px; }
+.goods-card input {
+  margin-top: auto;
+  padding: 11px 10px;
+  color: #fff9ef;
+  background: #8d4c2d;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  transition: background .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.goods-card input:hover { background: #73391f; box-shadow: 0 4px 10px rgba(113, 57, 32, .22); }
+
+a:focus-visible, input:focus-visible {
+  outline: 3px solid #d8993e;
+  outline-offset: 3px;
+}
+
+/* ---------- 优惠小抄与页脚 ---------- */
+.rules { margin-top: 25px; padding: 25px 24px 21px; }
+.rules h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  font-family: "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+  font-size: 23px;
+  letter-spacing: .8px;
+}
+.rules h2::before {
+  content: "";
+  width: 5px;
+  height: 19px;
+  background: var(--terracotta);
+  border-radius: 4px;
+  transform: rotate(8deg);
+}
+.rules-grid { gap: 12px; }
+.rules-grid > div { padding: 14px 15px; border: 1px solid transparent; border-radius: 13px; }
+.rules-grid > div:nth-child(1) { background: #fbf2dd; border-color: #f3e3c2; }
+.rules-grid > div:nth-child(2) { background: #f9ece3; border-color: #f2dccf; }
+.rules-grid > div:nth-child(3) { background: #f1f4e6; border-color: #e2e8d0; }
+.rules-grid b { margin-bottom: 7px; color: #75472c; font-size: 13px; letter-spacing: .3px; }
+.rules-grid p { color: #7c6652; font-size: 11.5px; line-height: 1.8; }
+.rules-grid strong { color: #be5636; font-weight: 800; }
+.note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  color: #a08a73;
+  border-top: 1px dashed #e8dac3;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.footer {
+  padding-top: 26px;
+  color: #a28a71;
+  font-size: 11.5px;
+  line-height: 1.8;
+  letter-spacing: .3px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 920px) {
+  .hero { padding: 30px 32px; }
+  .hero-icon { flex-basis: 122px; width: 122px; height: 122px; font-size: 74px; margin-right: 6px; }
+  .hero::after { right: 150px; }
+  .clock-panel, .order-panel { padding: 21px; }
+}
+
+@media (max-width: 800px) {
+  .page { padding-left: 21px; padding-right: 21px; }
+  .topbar { height: 78px; gap: 12px; }
+  .top-note { padding: 7px 10px; font-size: 11px; }
+  .clock-order-grid { grid-template-columns: 1fr; gap: 18px; }
+  .goods-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .goods-heading { margin-top: 30px; }
+  .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  .rules-grid > div:nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 680px) {
+  .top-note { display: none; }
+  .topbar { justify-content: space-between; }
+  .cart-link { margin-left: auto; }
+  .hero { min-height: 0; padding: 27px 26px; }
+  .hero-copy { flex: 1 1 auto; }
+  .hero-icon { flex-basis: 106px; width: 106px; height: 106px; margin-right: 0; font-size: 64px; }
+  .hero-icon::after { left: -16px; font-size: 10px; padding: 4px 8px; }
+  .hero-icon::before { inset: -9px; }
+  .hero::after { display: none; }
+  .hero-text { font-size: 13px; }
+  .hero-tag { padding: 3px 8px; font-size: 10.5px; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 0 13px 26px; }
+  .topbar { height: 75px; }
+  .brand { gap: 8px; font-size: 23px; }
+  .brand::before { width: 41px; height: 41px; flex-basis: 41px; font-size: 26px; border-radius: 13px; }
+  .brand small { font-size: 7.5px; letter-spacing: 2px; }
+  .cart-link { padding: 9px 10px 9px 13px; gap: 6px; font-size: 12.5px; }
+  .hero { padding: 23px 22px; border-radius: 22px; gap: 6px; }
+  .hero .eyebrow { font-size: 8.5px; letter-spacing: 1.8px; }
+  .hero h1 { font-size: clamp(22px, 6.8vw, 26px); letter-spacing: .03em; margin-bottom: 8px; white-space: nowrap; }
+  .hero-text { line-height: 1.8; }
+  .hero-tags { gap: 5px; margin-top: 11px; }
+  .hero-tag { font-size: 10px; padding: 3px 6px; }
+  .hero-icon { flex-basis: 78px; width: 78px; height: 78px; font-size: 48px; border-width: 2px; }
+  .hero-icon::after { left: -24px; bottom: -4px; font-size: 9px; padding: 3px 6px; border-width: 1.5px; }
+  .hero-icon::before { inset: -6px; }
+  .hero-link { margin-top: 15px; padding: 9px 17px; font-size: 12.5px; }
+  .panel { padding: 19px 16px; border-radius: 18px; }
+  .panel h2 { font-size: 20px; margin-bottom: 11px; }
+  .clock-panel .eyebrow, .order-panel .eyebrow { margin-bottom: 5px; }
+  .goods-heading { align-items: flex-start; gap: 6px; flex-direction: column; margin: 29px 2px 14px; }
+  .goods-heading h2 { font-size: 24px; margin-bottom: 2px; }
+  .goods-heading p { font-size: 11.5px; line-height: 1.6; }
+  .goods-grid { grid-template-columns: 1fr; gap: 15px; }
+  .goods-card { padding: 13px; border-radius: 18px; }
+  .goods-picture { height: 184px; }
+  .goods-card h3 { margin-top: 14px; font-size: 18px; }
+  .goods-desc { min-height: 0; font-size: 12.5px; }
+  .goods-card input { padding: 12px 10px; }
+  .rules { padding: 21px 16px 18px; }
+  .rules h2 { font-size: 21px; }
+  .rules-grid { grid-template-columns: 1fr; gap: 10px; }
+  .rules-grid > div { padding: 12px 13px; }
+  .rules-grid > div:nth-child(3) { grid-column: auto; }
+  .rules-grid p { font-size: 11.5px; }
+  .footer { padding-top: 22px; font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  .brand { font-size: 21px; gap: 6px; }
+  .brand::before { width: 37px; height: 37px; flex-basis: 37px; font-size: 23px; }
+  .cart-link { font-size: 12px; padding: 8px 9px 8px 11px; }
+  .hero { padding: 21px 18px; }
+  .hero h1 { font-size: clamp(22px, 6.8vw, 24px); }
+  .hero-icon { flex-basis: 62px; width: 62px; height: 62px; font-size: 39px; }
+  .hero-icon::after { left: -21px; bottom: -5px; font-size: 8px; }
+  .hero-tag { font-size: 9.5px; padding: 2px 5px; }
+  .panel { padding: 18px 13px; }
+  .cart-row { gap: 6px; }
+  .cart-row p { font-size: 11.5px; gap: 5px; }
+  .cart-row b { min-width: 53px; font-size: 11.5px; }
+  .cart-row input { padding: 5px 6px; font-size: 10.5px; }
+  .rules-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand" id="brandName">
+      <span class="brand-copy">松鼠打盹<small>WILD SNACK PANTRY</small></span>
+    </div>
+    <div class="top-note">零食特产 · 学号末位 7</div>
+    <a class="cart-link" href="#cartArea" aria-label="查看购物车">购物车 <b id="cartCount">0</b></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">WILD SNACK PANTRY · 拾味山野</p>
+        <h1 id="heroTitle">欢迎来到松鼠打盹</h1>
+        <p class="hero-text" id="heroText">把山野的风味，藏进半日清闲。焦糖的脆、草莓的酸甜、刚出锅的栗子香，都在这里等你挑。</p>
+        <div class="hero-tags" aria-label="小铺特色">
+          <span class="hero-tag">🌾 山野风味</span>
+          <span class="hero-tag">🔥 小锅慢制</span>
+          <span class="hero-tag">🎁 满额立减</span>
+        </div>
+        <a class="hero-link" href="#goodsArea">去挑点好吃的</a>
+      </div>
+      <div class="hero-icon" aria-hidden="true">🐿️</div>
+    </section>
+
+    <section class="clock-order-grid" aria-label="当前时间与购物车">
+      <div class="panel clock-panel">
+        <p class="eyebrow">CURRENT TIME</p>
+        <h2>现在几点？</h2>
+        <div class="clock" role="img" aria-label="每秒走动的圆形模拟时钟：时、分、秒三根指针">
+          <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+          <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+          <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+          <i class="hand hour" id="hourHand"></i><i class="hand minute" id="minuteHand"></i>
+          <i class="hand second" id="secondHand"></i><i class="pin"></i>
+        </div>
+        <div class="digital" id="digitalTime">00:00:00</div>
+        <div class="date" id="dateText">正在获取日期</div>
+        <div class="time-rule" id="timeRule" role="status" aria-live="polite">正在判断优惠时段</div>
+      </div>
+
+      <div class="panel order-panel" id="cartArea">
+        <p class="eyebrow">ORDER SUMMARY</p>
+        <h2>我的购物车</h2>
+        <div id="cartItems" class="cart-items" aria-live="polite">
+          <div class="cart-empty"><span aria-hidden="true">🧺</span><p>购物车还空着，去挑点好吃的吧。</p></div>
+        </div>
+        <div class="summary" aria-label="订单金额明细">
+          <div><p>商品总额</p><b id="goodsTotal">¥0.00</b></div>
+          <div><p>配送费用</p><b id="deliveryFee">¥0.00</b></div>
+          <div><p>金额优惠</p><b id="amountDiscount">-¥0.00</b></div>
+          <div><p>时间优惠</p><b id="timeDiscount">-¥0.00</b></div>
+          <div class="pay-total"><p>最终应付</p><b id="finalTotal">¥0.00</b></div>
+        </div>
+        <input type="button" class="checkout-btn" value="确认结算" onclick="checkout()" aria-label="确认并生成模拟订单">
+        <div id="checkoutMessage" class="message" role="status" aria-live="polite">选好零食后，就可以模拟结算啦。</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="goodsTitle">
+      <div class="goods-heading" id="goodsArea">
+        <div>
+          <h2 id="goodsTitle">今日份的山野小食</h2>
+          <p>三款精选 · 小锅慢制 · 把好心情续上</p>
+        </div>
+      </div>
+      <div class="goods-grid">
+        <article class="goods-card">
+          <div class="goods-picture picture-popcorn emoji-picture">
+            <span class="emoji-product" aria-hidden="true">🍿</span><i>招牌 01</i>
+          </div>
+          <h3 id="goodsName0">海盐焦糖爆米花</h3>
+          <p class="goods-desc">焦糖慢熬出琥珀香，海盐轻轻一点；咔嚓一口，咸甜刚好。</p>
+          <p class="goods-meta"><span>180g / 罐</span><span>咔嚓酥脆</span></p>
+          <div class="goods-price"><span class="currency">¥</span><span id="goodsPrice0">18.90</span></div>
+          <input type="button" value="加入购物车" aria-label="将海盐焦糖爆米花加入购物车" onclick="addToCart(0)">
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-picture picture-strawberry emoji-picture">
+            <span class="emoji-product" aria-hidden="true">🍓</span><i>酸甜 02</i>
+          </div>
+          <h3 id="goodsName1">冻干草莓脆</h3>
+          <p class="goods-desc">整颗草莓低温冻干，锁住鲜果的酸甜；咬下去，像含着一小片春天。</p>
+          <p class="goods-meta"><span>38g / 袋</span><span>整颗冻干</span></p>
+          <div class="goods-price"><span class="currency">¥</span><span id="goodsPrice1">22.90</span></div>
+          <input type="button" value="加入购物车" aria-label="将冻干草莓脆加入购物车" onclick="addToCart(1)">
+        </article>
+
+        <article class="goods-card">
+          <div class="goods-picture picture-chestnut image-picture">
+            <img src="images/product3.svg" alt="牛皮纸袋盛着糖炒栗子，散落着金桂花的原创插画" id="productImage" width="900" height="570">
+            <i>现炒 03</i>
+          </div>
+          <h3 id="goodsName2">桂花糖炒栗子</h3>
+          <p class="goods-desc">燕山板栗糯香绵密，裹一层焦糖与金桂；热乎乎一袋，把秋天捧在手心。</p>
+          <p class="goods-meta"><span>250g / 袋</span><span>软糯香甜</span></p>
+          <div class="goods-price"><span class="currency">¥</span><span id="goodsPrice2">29.80</span></div>
+          <input type="button" value="加入购物车" aria-label="将桂花糖炒栗子加入购物车" onclick="addToCart(2)">
+        </article>
+      </div>
+    </section>
+
+    <section class="rules panel" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">小铺的优惠小抄</h2>
+      <div class="rules-grid">
+        <div>
+          <b><span aria-hidden="true">💰</span>金额优惠</b>
+          <p id="amountRuleText">不足 59 元：原价结算，免配送费；<br>59 元至不足 99 元：加收 6 元配送费；<br>99 元及以上：立减 10 元，免配送费。</p>
+        </div>
+        <div>
+          <b><span aria-hidden="true">🕰️</span>时间优惠</b>
+          <p id="timeRuleText">午间 12:00–14:00 立减 <strong>3 元</strong>；<br>晚间 20:00–23:00 立减 <strong>6 元</strong>。<br>零食特产 · 学号末位 7 专属。</p>
+        </div>
+        <div>
+          <b><span aria-hidden="true">🧮</span>结算说明</b>
+          <p>最终应付 = 商品总额 + 配送费 − 金额优惠 − 时间优惠。<br>金额优惠与时间优惠可以叠加；时间优惠仅在购物车有商品时生效。</p>
+        </div>
+      </div>
+      <p class="note">温馨提示：本页面是第四次上机作业的课堂模拟，不涉及真实交易、支付或配送。</p>
+    </section>
+  </main>
+
+  <footer class="footer">松鼠打盹 · 山野零食铺｜第四次上机作业 · 学号末位 7 · 零食特产</footer>
+</div>
+
+<script>
+// ============================================================
+// 1. 小铺资料与个人优惠规则
+// ============================================================
+// 学号末位 7 → 零食特产
+var shopName = "松鼠打盹 · 山野零食铺";
+var goods = [
+    { name: "海盐焦糖爆米花", price: 18.90, icon: "🍿" },
+    { name: "冻干草莓脆",     price: 22.90, icon: "🍓" },
+    { name: "桂花糖炒栗子",   price: 29.80, icon: "🌰" }
+];
+
+// 个人专属时段（单位：元、从零点起的分钟数）
+// 午间 12:00–14:00 减 3 元；晚间 20:00–23:00 减 6 元。
+// 与参考源码一致：包含开始时刻，不包含结束时刻。
+var lunchStart = 12 * 60;
+var lunchEnd = 14 * 60;
+var lunchOff = 3;
+var eveningStart = 20 * 60;
+var eveningEnd = 23 * 60;
+var eveningOff = 6;
+
+// 统一金额规则
+var FREE_DELIVERY_LINE = 59;  // 不足 59 元：原价，免配送费
+var FREE_DISCOUNT_LINE = 99;  // 59 元至不足 99 元：加收 6 元配送费；满 99 元：立减 10 元、免配送费
+var DELIVERY_FEE = 6;
+var AMOUNT_OFF = 10;
+
+// 购物车内三种商品的数量
+var cart = [0, 0, 0];
+var lastCartSignature = "";
+var orderMessageShown = false;
+var DEFAULT_CHECKOUT_TIP = "选好零食后，就可以模拟结算啦。";
+var weekdayNames = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+
+// ============================================================
+// 2. 金额与时间优惠计算
+// ============================================================
+function money(value) {
+    return "¥" + value.toFixed(2);
+}
+
+function twoDigits(number) {
+    return number < 10 ? "0" + number : "" + number;
+}
+
+function minutesToClock(minutes) {
+    var hh = Math.floor(minutes / 60);
+    var mm = minutes % 60;
+    return twoDigits(hh) + ":" + twoDigits(mm);
+}
+
+// 根据本地时间判断当前属于哪一段专属优惠
+function getTimeOffer(now) {
+    var currentMinutes = now.getHours() * 60 + now.getMinutes();
+    if (currentMinutes >= lunchStart && currentMinutes < lunchEnd) {
+        return { active: true, name: "午间", off: lunchOff, start: lunchStart, end: lunchEnd };
+    }
+    if (currentMinutes >= eveningStart && currentMinutes < eveningEnd) {
+        return { active: true, name: "晚间", off: eveningOff, start: eveningStart, end: eveningEnd };
+    }
+    return { active: false, name: "", off: 0, start: 0, end: 0 };
+}
+
+function getTimeRuleText(now) {
+    var offer = getTimeOffer(now);
+    var currentMinutes = now.getHours() * 60 + now.getMinutes();
+    if (offer.active) {
+        return offer.name + "优惠进行中 · 下单立减 ¥" + offer.off.toFixed(2) +
+               "（" + minutesToClock(offer.end) + " 结束）";
+    }
+    if (currentMinutes < lunchStart) {
+        return "当前为原价时段 · " + minutesToClock(lunchStart) + " 开始午间立减 ¥" + lunchOff.toFixed(2);
+    }
+    if (currentMinutes < eveningStart) {
+        return "当前为原价时段 · " + minutesToClock(eveningStart) + " 开始晚间立减 ¥" + eveningOff.toFixed(2);
+    }
+    return "今日优惠已结束 · 明天 " + minutesToClock(lunchStart) + " 再来午间立减 ¥" + lunchOff.toFixed(2);
+}
+
+// 纯计算：给一个商品总额和 Date，返回订单的四项金额
+function getOrderTotals(price, now) {
+    now = now || new Date();
+    var goodsTotal = Math.round(Math.max(0, price) * 100) / 100;
+    var delivery = 0;
+    var amountOff = 0;
+
+    // 三档统一金额规则
+    if (goodsTotal < FREE_DELIVERY_LINE) {
+        delivery = 0;
+        amountOff = 0;
+    } else if (goodsTotal < FREE_DISCOUNT_LINE) {
+        delivery = DELIVERY_FEE;
+        amountOff = 0;
+    } else {
+        delivery = 0;
+        amountOff = AMOUNT_OFF;
+    }
+
+    // 时间优惠只在购物车有商品时生效；最多优惠到 0 元，不出现负数应付
+    var timeOffer = getTimeOffer(now);
+    var timeOff = 0;
+    if (goodsTotal > 0 && timeOffer.active) {
+        var beforeTimeOffer = goodsTotal + delivery - amountOff;
+        timeOff = Math.min(timeOffer.off, Math.max(0, beforeTimeOffer));
+    }
+
+    var finalPrice = Math.round((goodsTotal + delivery - amountOff - timeOff) * 100) / 100;
+    return {
+        goodsTotal: goodsTotal,
+        delivery: delivery,
+        amountOff: amountOff,
+        timeOff: timeOff,
+        finalPrice: finalPrice,
+        timeOffer: timeOffer
+    };
+}
+
+// 把计算好的金额写进页面
+function calculateOrder(price, now) {
+    var order = getOrderTotals(price, now);
+    document.getElementById("deliveryFee").textContent = money(order.delivery);
+    document.getElementById("amountDiscount").textContent = "-" + money(order.amountOff);
+    document.getElementById("timeDiscount").textContent = "-" + money(order.timeOff);
+    document.getElementById("finalTotal").textContent = money(order.finalPrice);
+    return order;
+}
+
+// ============================================================
+// 3. 购物车：加入、渲染、移除
+// ============================================================
+function addToCart(index) {
+    if (index < 0 || index >= goods.length) {
+        return;
+    }
+    cart[index] = cart[index] + 1;
+    clearOldOrderMessage();
+    showCart();
+
+    // 购物车角标轻轻弹一下，给出即时反馈
+    var badge = document.getElementById("cartCount");
+    badge.classList.remove("is-bumped");
+    void badge.offsetWidth;
+    badge.classList.add("is-bumped");
+}
+
+function removeItem(index) {
+    if (index < 0 || index >= cart.length || cart[index] <= 0) {
+        return;
+    }
+    cart[index] = cart[index] - 1;
+    clearOldOrderMessage();
+    showCart();
+}
+
+function clearOldOrderMessage() {
+    if (orderMessageShown) {
+        setCheckoutMessage(DEFAULT_CHECKOUT_TIP, "");
+        orderMessageShown = false;
+    }
+}
+
+function setCheckoutMessage(text, state) {
+    var box = document.getElementById("checkoutMessage");
+    box.textContent = text;
+    box.className = "message" + (state ? " is-" + state : "");
+}
+
+// 遍历购物车：累加数量与总额，渲染有变化的明细行，并刷新金额
+function showCart(now) {
+    var goodsTotal = 0;
+    var count = 0;
+    var signature = cart.join(",");
+
+    for (var i = 0; i < goods.length; i++) {
+        if (cart[i] > 0) {
+            goodsTotal = goodsTotal + goods[i].price * cart[i];
+            count = count + cart[i];
+        }
+    }
+    goodsTotal = Math.round(goodsTotal * 100) / 100;
+    document.getElementById("goodsTotal").textContent = money(goodsTotal);
+
+    // 明细只在数量变化时重绘，避免每秒刷新时钟时打断按钮焦点
+    if (signature !== lastCartSignature) {
+        var cartText = "";
+        if (count === 0) {
+            cartText = '<div class="cart-empty"><span aria-hidden="true">🧺</span><p>购物车还空着，去挑点好吃的吧。</p></div>';
+        } else {
+            for (var j = 0; j < goods.length; j++) {
+                if (cart[j] > 0) {
+                    var itemTotal = Math.round(goods[j].price * cart[j] * 100) / 100;
+                    cartText = cartText + '<div class="cart-row">' +
+                        '<p><span class="cart-item-icon" aria-hidden="true">' + goods[j].icon + '</span>' +
+                        goods[j].name + ' × ' + cart[j] + '</p>' +
+                        '<b>' + money(itemTotal) + '</b>' +
+                        '<input type="button" value="移除1件" aria-label="移除一件' + goods[j].name + '" onclick="removeItem(' + j + ')">' +
+                        '</div>';
+                }
+            }
+        }
+        document.getElementById("cartItems").innerHTML = cartText;
+        document.getElementById("cartCount").textContent = count;
+        lastCartSignature = signature;
+    }
+
+    calculateOrder(goodsTotal, now);
+}
+
+// ============================================================
+// 4. 课堂模拟结算
+// ============================================================
+function checkout() {
+    var count = 0;
+    var goodsTotal = 0;
+    for (var i = 0; i < cart.length; i++) {
+        count = count + cart[i];
+        goodsTotal = goodsTotal + cart[i] * goods[i].price;
+    }
+    goodsTotal = Math.round(goodsTotal * 100) / 100;
+
+    if (count === 0) {
+        setCheckoutMessage("购物车还是空的，先挑一份喜欢的零食吧。", "error");
+        orderMessageShown = true;
+        return;
+    }
+
+    var order = getOrderTotals(goodsTotal, new Date());
+    setCheckoutMessage(
+        "模拟订单已生成：共 " + count + " 件商品，应付 " + money(order.finalPrice) +
+        "。本次为课堂演示，不会真实扣款。",
+        "success"
+    );
+    orderMessageShown = true;
+}
+
+// ============================================================
+// 5. 模拟时钟：用 Date 读取电脑本地时间，每秒刷新
+// ============================================================
+function showTime() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth() + 1;
+    var day = now.getDate();
+    var hour = now.getHours();
+    var minute = now.getMinutes();
+    var second = now.getSeconds();
+
+    var timeText = twoDigits(hour) + ":" + twoDigits(minute) + ":" + twoDigits(second);
+    document.getElementById("digitalTime").textContent = timeText;
+    document.getElementById("dateText").textContent =
+        year + "年" + month + "月" + day + "日 · " + weekdayNames[now.getDay()];
+
+    // 时针、分针带小数的角度让转动更连续；秒针每秒跳 6 度
+    var hourAngle = (hour % 12) * 30 + minute * 0.5 + second * (0.5 / 60);
+    var minuteAngle = minute * 6 + second * 0.1;
+    var secondAngle = second * 6;
+    document.getElementById("hourHand").style.transform =
+        "translateX(-50%) rotate(" + hourAngle + "deg)";
+    document.getElementById("minuteHand").style.transform =
+        "translateX(-50%) rotate(" + minuteAngle + "deg)";
+    document.getElementById("secondHand").style.transform =
+        "translateX(-50%) rotate(" + secondAngle + "deg)";
+
+    var offer = getTimeOffer(now);
+    var timeRuleBox = document.getElementById("timeRule");
+    timeRuleBox.textContent = getTimeRuleText(now);
+    timeRuleBox.className = "time-rule" + (offer.active ? " is-active" : "");
+
+    // 同一份 now 同时用于时钟状态与订单计算，跨时段时二者保持同步
+    showCart(now);
+}
+
+showTime();
+setInterval(showTime, 1000);
+</script>
+</body>
+</html>
